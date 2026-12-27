@@ -74,7 +74,7 @@ export async function pageFrame(page, opts = {}) {
     frame.append(ln);
   }
 
-  frame.append(h('div', { class: 'center small muted', style: 'margin-top:10px;letter-spacing:.5px' }, ar(page)));
+  frame.append(h('div', { class: 'center pgnum' }, ar(page)));
 
   if (opts.onWord || opts.onAyah) {
     frame.addEventListener('click', e => {
@@ -96,7 +96,7 @@ export async function pageFrame(page, opts = {}) {
       if (!cw) continue;
       if (l.scrollWidth > cw + 1) worst = Math.max(worst, l.scrollWidth / cw);
     }
-    if (worst > 1.01) frame.style.setProperty('--mushaf-size', Math.max(13, Math.floor(base / worst)) + 'px');
+    if (worst > 1.01) frame.style.setProperty('--mushaf-size', Math.max(11, Math.floor(base / worst)) + 'px');
   };
   requestAnimationFrame(fit);
   setTimeout(fit, 120);
@@ -115,7 +115,7 @@ export function ayahCard(ay, opts = {}) {
   const card = h('div', { class: 'ayah-card ' + (opts.cls || '') },
     h('div', { class: 'ref' },
       h('b', {}, `سورة ${sName} · الآية ${ar(ay.a)}`),
-      h('span', { class: 'small muted' }, `صفحة ${ar(ay.p)}`)),
+      h('span', { class: 'pg' }, `صفحة ${ar(ay.p)}`)),
     h('div', { class: 'ayah-text ' + (opts.textClass || ''), dataset: { v: ay.v } }, ay.t));
 
   if (opts.actions !== false) {

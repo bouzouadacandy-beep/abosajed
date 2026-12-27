@@ -204,7 +204,7 @@ function session(Q, surahN, a1, a2) {
 
     ayahs.forEach(ay => {
       const card = h('div', { class: 'ayah-card' },
-        h('div', { class: 'ref' }, h('b', {}, `الآية ${ar(ay.a)}`), h('span', { class: 'small muted' }, `صفحة ${ar(ay.p)}`)));
+        h('div', { class: 'ref' }, h('b', {}, `الآية ${ar(ay.a)}`), h('span', { class: 'pg' }, `صفحة ${ar(ay.p)}`)));
       const txt = h('div', { class: 'ayah-text' });
       ay.words.forEach((w, i) => {
         const key = ay.v + ':' + (i + 1);

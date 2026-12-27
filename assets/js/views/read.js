@@ -23,7 +23,7 @@ export async function mushaf(params, ctx) {
   bar.append(
     h('span', { class: 'pill' }, 'صفحة ', h('b', {}, ar(page))),
     h('span', { class: 'pill' }, 'الجزء ', h('b', {}, ar(first.j))),
-    h('span', { class: 'pill', style: 'flex:1;min-width:0;overflow:hidden' }, 'سورة ', h('b', { style: 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis' }, Q.surah(first.s).name)),
+    h('span', { class: 'pill' }, 'سورة ', h('b', {}, Q.surah(first.s).name)),
   );
   bar.append(h('button', {
     class: 'pill', onclick: () => openIndexSheet({ s: first.s }, ({ page: p }) => { location.hash = '#/mushaf/' + p; })

@@ -1,5 +1,5 @@
 // Abu Sajed service worker: shell precache + on-demand data cache.
-const VERSION = 'abosajed-v1';
+const VERSION = 'abosajed-v2';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'assets/css/app.css',
@@ -55,18 +55,16 @@ self.addEventListener('fetch', e => {
   }
 
   e.respondWith((async () => {
-    const hit = await caches.match(req, { ignoreSearch: true });
-    if (hit) return hit;
-    try {
-      const r = await fetch(req);
-      if (r.ok) {
-        const c = await caches.open(VERSION);
-        c.put(req, r.clone());
-      }
+    const c = await caches.open(VERSION);
+    const hit = await c.match(req, { ignoreSearch: true });
+    const net = fetch(req).then(r => {
+      if (r.ok) c.put(req, r.clone());
       return r;
-    } catch (err) {
-      const shell = await caches.match('index.html');
-      return shell || new Response('offline', { status: 503 });
-    }
+    }).catch(() => null);
+    if (hit) { net.catch(() => {}); return hit; }   // stale-while-revalidate
+    const r = await net;
+    if (r) return r;
+    const shell = await c.match('index.html');
+    return shell || new Response('offline', { status: 503 });
   })());
 });

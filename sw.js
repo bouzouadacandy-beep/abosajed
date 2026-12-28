@@ -1,5 +1,5 @@
 // Abu Sajed service worker: shell precache + on-demand data cache.
-const VERSION = 'abosajed-v2';
+const VERSION = 'abosajed-v3';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'assets/css/app.css',
